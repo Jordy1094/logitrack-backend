@@ -81,6 +81,12 @@ mvn test
 | `CORS_ALLOWED_ORIGINS` | Dominios del frontend separados por coma | `http://localhost:4200` |
 | `PORT` | Puerto (Render lo asigna solo) | `8080` |
 
+## Limitación conocida: plan gratuito de Render
+
+El backend está desplegado en el plan **Free** de Render. Por las condiciones de ese plan, el servicio se apaga automáticamente tras 15 minutos sin recibir peticiones, y la primera petición después de eso puede tardar hasta 2 minutos mientras el servicio vuelve a levantarse (cold start). Esta limitación ya está documentada en el informe (Capítulo 8, PFin-08).
+
+Si se va a probar el sistema en vivo, se recomienda abrir el enlace del backend o del frontend unos minutos antes, para que el servicio ya esté activo y la demo no se vea afectada por este retraso inicial.
+
 ## Despliegue en Render
 
 El repositorio incluye un `Dockerfile` (Render no tiene entorno nativo de Java):
